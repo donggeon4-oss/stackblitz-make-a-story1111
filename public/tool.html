@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Writing Studio – Tools</title>
+  <link rel="stylesheet" href="tool.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo" onclick="location.href='landing.html'">
+      ✨ Ultimate AI Studio
+    </div>
+    <nav class="nav">
+      <a href="landing.html">홈</a>
+      <a href="#"></a>
+    </nav>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="menu-title">기능 선택</div>
+
+      <button class="navBtn active" onclick="setMode('summary')">
+        <i class="ri-file-list-line"></i> 요약하기
+      </button>
+
+      <button class="navBtn" onclick="setMode('rewrite')">
+        <i class="ri-loop-right-line"></i> 문장 다듬기
+      </button>
+
+      <button class="navBtn" onclick="setMode('blog')">
+        <i class="ri-edit-box-line"></i> 블로그 작성
+      </button>
+
+      <button class="navBtn" onclick="setMode('email')">
+        <i class="ri-mail-send-line"></i> 이메일 생성
+      </button>
+
+      <button class="navBtn" onclick="setMode('seo')">
+        <i class="ri-search-eye-line"></i> SEO 분석
+      </button>
+    </aside>
+
+    <!-- MAIN TOOL AREA -->
+    <main class="main">
+
+      <!-- INPUT BOX -->
+      <section class="glass input-box">
+        <h2 class="section-title">입력 영역</h2>
+        <textarea id="input" placeholder="여기에 내용을 입력하세요…"></textarea>
+
+        <div class="options">
+          <select id="length">
+            <option value="short">짧게</option>
+            <option value="normal" selected>보통</option>
+            <option value="long">길게</option>
+          </select>
+
+          <select id="tone">
+            <option value="warm" selected>따뜻하게</option>
+            <option value="formal">격식 있게</option>
+            <option value="simple">간단하게</option>
+          </select>
+        </div>
+
+        <button class="generate-btn" onclick="generate()">✨ 생성하기</button>
+      </section>
+
+      <!-- OUTPUT BOX -->
+      <section class="glass output-box">
+        <h2 class="section-title">결과</h2>
+
+        <div id="output" class="output-area">결과가 여기에 표시됩니다.</div>
+
+        <div class="output-buttons">
+          <button onclick="copyOutput()">복사</button>
+          <button onclick="clearOutput()">초기화</button>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="tool.js"></script>
+</body>
+</html>

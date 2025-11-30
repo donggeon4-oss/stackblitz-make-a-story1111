@@ -1,0 +1,304 @@
+/* ============================= */
+/*        GLOBAL SETTINGS        */
+/* ============================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ============================= */
+/*      SUNSET COLOR SYSTEM      */
+/* ============================= */
+
+:root {
+  --bg-main: linear-gradient(135deg, #ffe8ee 0%, #ffd8c8 30%, #ffc7a1 60%, #ffe4b1 100%);
+  --bg-card: rgba(255, 245, 240, 0.65);
+  --border-card: rgba(255, 210, 190, 0.9);
+
+  --text-main: #5f4436;
+
+  --accent: #ff7e5f;
+  --accent-strong: #e6674e;
+  --accent-soft: rgba(255, 126, 95, 0.18);
+
+  --glow: rgba(255, 150, 120, 0.4);
+}
+
+body.dark {
+  --bg-main: linear-gradient(135deg, #3a1a4e 0%, #2a1442 40%, #1a102e 70%, #120b22 100%);
+  --bg-card: rgba(50, 30, 80, 0.55);
+  --border-card: rgba(150, 90, 200, 0.35);
+
+  --text-main: #f7e9ff;
+
+  --accent: #ff9abd;
+  --accent-strong: #ff6aa6;
+  --accent-soft: rgba(255, 154, 189, 0.20);
+
+  --glow: rgba(255, 125, 200, 0.35);
+}
+
+/* ============================= */
+/*        BOKEH DECORATION       */
+/* ============================= */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
+
+body::before {
+  background-image:
+    radial-gradient(circle 400px at 20% 20%, rgba(255,180,160,0.35), transparent),
+    radial-gradient(circle 450px at 80% 70%, rgba(255,110,100,0.25), transparent);
+}
+
+body.dark::before {
+  background-image:
+    radial-gradient(circle 350px at 25% 30%, rgba(180,90,255,0.25), transparent),
+    radial-gradient(circle 400px at 80% 80%, rgba(110,60,200,0.20), transparent);
+}
+
+/* ============================= */
+/*             HEADER            */
+/* ============================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 240, 230, 0.6);
+  border-bottom: 1px solid var(--border-card);
+  z-index: 20;
+}
+
+body.dark .header {
+  background: rgba(40, 20, 60, 0.4);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--accent-strong);
+  text-shadow: 0 0 8px var(--glow);
+}
+
+/* Darkmode toggle */
+.switch {
+  position: relative;
+  width: 46px;
+  height: 24px;
+}
+.switch input {
+  opacity: 0;
+}
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #ffcab5;
+  border-radius: 999px;
+  transition: 0.25s;
+}
+.slider:before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 4px;
+  top: 4px;
+  background: white;
+  border-radius: 999px;
+  transition: 0.25s;
+  box-shadow: 0 3px 8px rgba(255, 150, 100, 0.6);
+}
+.switch input:checked + .slider {
+  background: #b06ff9;
+}
+.switch input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* ============================= */
+/*           LAYOUT              */
+/* ============================= */
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 22px;
+  padding: 22px 28px;
+}
+
+.sidebar {
+  padding: 20px 16px;
+  border-radius: 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 8px 40px var(--glow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Menu title */
+.menu-title {
+  margin: 14px 4px 5px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+/* Buttons */
+.navBtn {
+  background: transparent;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navBtn:hover {
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.navBtn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  box-shadow: 0 0 25px var(--glow);
+}
+
+/* ============================= */
+/*             INPUT             */
+/* ============================= */
+
+.glass {
+  background: var(--bg-card);
+  border-radius: 22px;
+  padding: 24px;
+  border: 1px solid var(--border-card);
+  box-shadow: 0 10px 45px var(--glow);
+  backdrop-filter: blur(18px);
+}
+
+textarea {
+  width: 100%;
+  min-height: 170px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(150, 120, 110, 0.45);
+  background: linear-gradient(135deg, #fff8f3, #ffe9df);
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Dark mode text area */
+body.dark textarea {
+  background: linear-gradient(135deg, #2f1b3f, #221330);
+  border-color: rgba(160, 120, 190, 0.4);
+}
+
+/* ============================= */
+/*            BUTTON             */
+/* ============================= */
+
+.generate-btn {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff9771, #ff6f61, #ff4f5e);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 12px;
+  transition: 0.2s;
+  box-shadow: 0 12px 35px rgba(255, 120, 100, 0.45);
+}
+
+.generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(255, 120, 100, 0.6);
+}
+
+/* ============================= */
+/*            OUTPUT             */
+/* ============================= */
+
+.output-card pre {
+  background: linear-gradient(135deg, #fff9f5, #fff0eb);
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(180, 150, 140, 0.45);
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+body.dark .output-card pre {
+  background: linear-gradient(135deg, #2f1c42, #22142f);
+  border-color: rgba(160, 120, 190, 0.4);
+}
+
+.output-buttons button {
+  background: rgba(255, 245, 240, 0.85);
+  border: 1px solid rgba(200, 160, 150, 0.45);
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.output-buttons button:hover {
+  background: var(--accent-soft);
+}
+
+/* ============================= */
+/*      RESPONSIVE DESIGN        */
+/* ============================= */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

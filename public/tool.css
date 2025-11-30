@@ -1,0 +1,244 @@
+/* ============================= */
+/*       GLOBAL SETTINGS         */
+/* ============================= */
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* ============================= */
+/*        COLOR VARIABLES        */
+/* ============================= */
+
+:root {
+  --bg-main: linear-gradient(135deg,
+    #ffe8ef 0%,
+    #ffd8c8 30%,
+    #ffc7a1 60%,
+    #ffe4b1 100%
+  );
+
+  --bg-card: rgba(255, 245, 240, 0.65);
+  --border-card: rgba(255, 210, 190, 0.9);
+  --text-main: #5e4437;
+
+  --accent: #ff886b;
+  --accent-strong: #e66c52;
+  --accent-soft: rgba(255, 136, 107, 0.18);
+
+  --glow: rgba(255, 150, 120, 0.45);
+}
+
+body.dark {
+  --bg-main: linear-gradient(135deg,
+    #3a1a4e 0%,
+    #2a1442 40%,
+    #1a102e 70%,
+    #120b22 100%
+  );
+
+  --bg-card: rgba(50, 30, 80, 0.55);
+  --border-card: rgba(150, 90, 200, 0.35);
+  --text-main: #f7eaff;
+
+  --accent: #ff9abd;
+  --accent-strong: #ff6aa6;
+  --accent-soft: rgba(255, 154, 189, 0.20);
+
+  --glow: rgba(255, 125, 200, 0.35);
+}
+
+/* ============================= */
+/*            HEADER             */
+/* ============================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 16px 40px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 240, 230, 0.55);
+  border-bottom: 1px solid var(--border-card);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 20;
+}
+
+body.dark .header {
+  background: rgba(30, 15, 45, 0.5);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  cursor: pointer;
+  text-shadow: 0 0 8px var(--glow);
+}
+
+.nav a {
+  margin-left: 20px;
+  font-size: 15px;
+  text-decoration: none;
+  color: var(--text-main);
+}
+
+/* ============================= */
+/*             LAYOUT            */
+/* ============================= */
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+
+  padding: 120px 40px 40px;
+}
+
+/* ============================= */
+/*           SIDEBAR             */
+/* ============================= */
+
+.sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 22px;
+  padding: 20px 16px;
+
+  box-shadow: 0 8px 45px var(--glow);
+  height: fit-content;
+}
+
+.menu-title {
+  font-size: 13px;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+.navBtn {
+  width: 100%;
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  color: var(--text-main);
+  margin-bottom: 6px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  transition: 0.2s;
+}
+
+.navBtn:hover {
+  background: var(--accent-soft);
+}
+
+.navBtn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  box-shadow: 0 0 22px var(--glow);
+}
+
+/* ============================= */
+/*              MAIN             */
+/* ============================= */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ============================= */
+/*           GLASS BOX           */
+/* ============================= */
+
+.glass {
+  background: var(--bg-card);
+  border-radius: 22px;
+  padding: 26px;
+  border: 1px solid var(--border-card);
+  box-shadow: 0 10px 40px var(--glow);
+  backdrop-filter: blur(18px);
+}
+
+.section-title {
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ============================= */
+/*           INPUT BOX           */
+/* ============================= */
+
+textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 16px;
+  border-radius: 18px;
+  font-size: 15px;
+
+  border: 1px solid rgba(120, 100, 90, 0.4);
+  background: linear-gradient(135deg, #fff8f3, #ffe9df);
+  transition: 0.2s;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+body.dark textarea {
+  background: linear-gradient(135deg, #3a1f52, #2a1540);
+  border-color: rgba(180, 160, 200, 0.35);
+}
+
+/* 옵션 선택 */
+.options {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.options select {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 100, 90, 0.4);
+  background: white;
+  cursor: pointer;
+}
+
+/* ============================= */
+/*         GENERATE BUTTON       */
+/* ============================= */
+
+.generate-btn {
+  margin-top: 18px;
+  padding: 14px 20px;
+  border-radius: 999px;
+
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+
+  background: linear-gradient(
+    135deg,
+    #f
